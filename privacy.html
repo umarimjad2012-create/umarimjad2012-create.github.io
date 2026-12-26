@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="UmarTV Cinema privacy policy and Google Drive data practices.">
+  <title>Privacy policy | UmarTV Cinema</title>
+  <link rel="icon" href="UmarTV.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="index.html"><img src="UmarTV.png" alt="" width="42" height="42"> UmarTV</a>
+    <nav aria-label="Main navigation"><a href="index.html">Home</a><a href="privacy.html" aria-current="page">Privacy</a></nav>
+  </header>
+  <main class="policy">
+    <p class="eyebrow">UMARTV CINEMA</p>
+    <h1>Privacy policy</h1>
+    <p class="muted">Last updated 26 December 2026</p>
+    <h2>Local information</h2>
+    <p>UmarTV Cinema stores your movie folder, local file paths, playback positions, preferences, artwork, title matches and generated subtitles on your device so the app can display your library and resume playback. Local data is stored in the <code>~/.umartv-qt</code> folder.</p>
+    <h2>Google account and Drive</h2>
+    <p>If you choose to connect Google, UmarTV uses Google's sign-in service to obtain your account email and authorization tokens. It requests the <code>openid</code>, <code>email</code>, <code>profile</code> and <code>drive.file</code> permissions. The app uses the email to display the connected account and tokens to authorize Drive requests.</p>
+    <p>When you sync, UmarTV stores playback positions, timestamps and identifiers derived from filenames and sizes in an app-created file in your Google Drive. Automatic sync can be turned off in the app. When you choose Upload movie, the selected file and its name are sent to your Drive. When you download a movie, the selected file is copied from Drive to your device.</p>
+    <p>Google tokens are stored locally. Windows uses Windows data protection. On Linux, the account file is restricted with filesystem permissions. UmarTV accesses Google data to provide the account and Drive features you choose. It does not sell Google user data or use it for advertising.</p>
+    <p>UmarTV's use of Google data follows the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including its Limited Use requirements.</p>
+    <h2>AI and title data</h2>
+    <p>AI subtitle generation runs on your device. When you install the AI engine or download a speech model, the app connects to package and model hosting services, including PyPI and Hugging Face. The app does not send your movie audio to a cloud transcription service.</p>
+    <p>If you choose to install IMDb data, UmarTV downloads the official datasets from IMDb and searches them locally. Opening IMDb, YouTube or Google in your browser is subject to those services' policies.</p>
+    <h2>Retention and deletion</h2>
+    <p>Sign out in Google account &amp; cloud to remove the locally stored Google tokens. You can revoke UmarTV's access from your <a href="https://myaccount.google.com/permissions">Google account permissions</a>. To delete cloud backups or uploaded movies, remove the corresponding files from your Google Drive. Signing out does not delete Drive files.</p>
+    <p>To remove local UmarTV data, close the app and delete <code>~/.umartv-qt</code>. This removes local settings, progress, cached artwork, downloaded models and generated subtitles. Your original movie files remain wherever you stored them.</p>
+    <h2>Website and contact</h2>
+    <p>This website does not include analytics or advertising scripts. The website hosting provider may receive technical information such as IP addresses and request logs when you visit.</p>
+    <p>For privacy questions, use the support contact shown on the UmarTV Google consent screen or contact the developer through the channel where you obtained the app.</p>
+  </main>
+  <footer><span>UmarTV Cinema</span><a href="index.html">Home</a></footer>
+</body>
+</html>
