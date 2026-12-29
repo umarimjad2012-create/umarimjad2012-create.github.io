@@ -1,112 +1,93 @@
 # UmarTV Cinema
 
-**A desktop movie library and player for your personal video collection.**
+**UmarTV Cinema is a desktop media library and video player for your personal movie collection.**
 
-UmarTV Cinema helps you organise and watch videos stored on your computer, keep track of where you stopped, and optionally connect cloud storage and movie metadata services.
+This repository contains the UmarTV Cinema project website, documentation, privacy information and links to downloadable application releases. The application is designed to help you organise and watch videos stored on your computer, remember playback progress and use optional online services.
 
-[Download the latest release](https://github.com/umarimjad2012-create/umarimjad2012-create.github.io/releases/latest) · [Privacy policy](privacy.html) · [Chromebook installation guide](docs/CHROMEBOOK_INSTALLATION.md)
+**Useful links:** [Project website](https://umarimjad2012-create.github.io/) · [Latest downloads](https://github.com/umarimjad2012-create/umarimjad2012-create.github.io/releases/latest) · [All releases](https://github.com/umarimjad2012-create/umarimjad2012-create.github.io/releases) · [Privacy policy](privacy.html) · [Chromebook guide](docs/CHROMEBOOK_INSTALLATION.md)
 
 ---
 
-## Features
+## About the project
 
-- **Local movie library** — scan a selected folder for supported video files and browse your collection.
-- **Video playback** — play common formats including MP4, MKV, MOV, AVI, WebM, M4V, TS, MPEG and MPG, depending on available codecs.
-- **Playback progress** — save playback positions and resume watching later.
-- **Movie information and artwork** — match titles with IMDb and retrieve poster/backdrop artwork using TMDb when configured; Wikipedia film-page matches can be used as a fallback.
-- **AI subtitles** — optional AI-assisted subtitle generation.
-- **Video enhancement** — create a separate 2× upscaled video using the Real-ESRGAN engine. The original file is not replaced.
-- **Audio enhancement** — optional audio enhancement tools are included in the application.
-- **Cloud features** — connect Google Drive or Microsoft OneDrive to browse and transfer selected movie files, and sync playback positions where supported. Connect one cloud provider at a time.
-- **Software updates** — check GitHub Releases for updates and ask before downloading or installing them.
-- **Account-based playback profiles** — keep playback progress associated with the connected account, with an option to import guest progress.
+UmarTV Cinema aims to provide a convenient place to manage and watch your own video library. It is an independent desktop application project, with releases and supporting information published through this GitHub repository.
 
-Some features require an internet connection, API configuration, compatible hardware, or additional downloads. See the notes below.
+## Application features
+
+Depending on the release and your configuration, UmarTV Cinema includes:
+
+- **Local video library** — browse video files from folders on your computer.
+- **Video playback** — play common video formats, subject to available codecs and system support.
+- **Playback progress** — save your position and continue watching later.
+- **Movie information and artwork** — optional title matching and poster/backdrop information through supported metadata services.
+- **Subtitle tools** — optional AI-assisted subtitle generation.
+- **Video enhancement** — optional video upscaling tools, where supported by your hardware and installed components.
+- **Audio tools** — optional audio enhancement features.
+- **Cloud storage integration** — optional Google Drive and Microsoft OneDrive features, depending on account setup and the release.
+- **Software update checks** — check for new versions through GitHub Releases.
+
+Not every feature is available on every operating system or in every release. Some features need an internet connection, API credentials, compatible hardware or extra dependencies.
 
 ## Downloads
 
-Download installers from **[GitHub Releases](https://github.com/umarimjad2012-create/umarimjad2012-create.github.io/releases/latest)**.
+Get the application from the **[GitHub Releases page](https://github.com/umarimjad2012-create/umarimjad2012-create.github.io/releases)**.
 
-The 2027.9 release assets include:
+Each release contains its own version number, installation files, checksums (where provided) and release-specific notes. Always read the notes for the version you are downloading and use the correct package for your operating system.
 
-| Platform / package | File |
-| --- | --- |
-| Windows 64-bit | `UmarTV-Cinema-Setup-2027.9.exe` |
-| Debian / Ubuntu | `UmarTV-Cinema_2027.9_all.deb` |
-| Other compatible Linux systems | `UmarTV-Cinema-Linux.tar.gz` |
-| Checksums | `SHA256SUMS.txt` |
+Common package types may include:
 
-Check the release page for the actual files and any release-specific instructions. Verify downloaded packages against `SHA256SUMS.txt` before installing.
+- Windows installer (`.exe`)
+- Debian / Ubuntu package (`.deb`)
+- Linux archive (`.tar.gz`)
+- Checksum file (`SHA256SUMS.txt`)
 
-### Windows
+The exact files and supported platforms can change between releases.
 
-1. Download the Windows setup file from Releases.
-2. Run the installer and follow the setup prompts.
-3. The installer may display a Windows publisher warning because the build is unsigned. Do not disable Windows security protections; only proceed if you trust the source and have verified the download.
+## Installation guides
 
-### Debian / Ubuntu Linux
+- **Windows:** download the Windows installer from the relevant GitHub Release and follow the setup instructions.
+- **Debian / Ubuntu:** download the `.deb` package for your release and follow the instructions supplied with that release.
+- **Other Linux systems:** check the release notes and included installation files for compatibility and setup steps.
+- **Chromebook / ChromeOS:** see the [Chromebook installation guide](docs/CHROMEBOOK_INSTALLATION.md). ChromeOS Linux support depends on the Chromebook model and its Linux environment.
 
-Download the `.deb` package, open a terminal in its download folder, and install it with:
+## Optional services and requirements
 
-```bash
-sudo apt install ./UmarTV-Cinema_2027.9_all.deb
-```
+Some application features rely on third-party services or additional software:
 
-### Other compatible Linux systems
+- **Movie metadata and artwork:** availability may depend on supported metadata providers and API configuration.
+- **Google Drive and Microsoft OneDrive:** require the relevant account sign-in and configuration. Microsoft sign-in requires an Entra application registration. Do not put client secrets, access tokens or other credentials in this public repository.
+- **AI and video enhancement:** may require an internet connection, extra model downloads and compatible hardware.
+- **Software updates:** updates are distributed through the GitHub Releases page.
 
-Download and extract `UmarTV-Cinema-Linux.tar.gz`, then run the included installer script from the extracted directory:
-
-```bash
-sh install-linux.sh
-```
-
-Linux requirements: x86-64 systems need glibc 2.28 or newer; ARM64 systems need glibc 2.39 or newer. 32-bit and musl-based systems are not supported by the packaged build.
-
-### Chromebook / ChromeOS
-
-Enable the Linux development environment in ChromeOS, move the downloaded Debian package into **Linux files**, then follow the dedicated [Chromebook installation guide](docs/CHROMEBOOK_INSTALLATION.md).
-
-Linux hardware and Chromebook compatibility still need broader testing.
-
-## First launch and optional setup
-
-- **Internet:** the first launch may download Qt / PySide6 components required by the application.
-- **TMDb artwork:** add a TMDb API key in Settings to enable automatic matched posters and backdrops. TMDb use is subject to its terms and attribution requirements; UmarTV Cinema is not endorsed or certified by TMDb.
-- **Microsoft OneDrive:** Microsoft sign-in requires an Entra application registration and an Application (client) ID. The app uses public-client authentication with PKCE; no client secret should be bundled. Live Microsoft sign-in and OneDrive operations still require testing.
-- **AI video enhancement:** requires a compatible 64-bit Intel/AMD Windows or Linux system and a working Vulkan-compatible graphics driver. Processing can take a long time. Enhanced output is saved separately and is limited to 3 GB.
-- **Cloud storage:** connect one cloud provider at a time. Availability depends on account configuration and the provider's service.
-
-## Updates
-
-UmarTV Cinema checks public GitHub Releases at startup and periodically while running. It asks before downloading or installing an update. Downloads are checked using SHA-256 digests before installation. You can also check manually in **Settings → Software updates**.
+Third-party services have their own terms, availability and privacy practices.
 
 ## Privacy
 
-Your video files are played locally and are not uploaded for movie-title or poster lookups. For metadata lookup, the cleaned movie title and detected filename year may be sent to the selected lookup service. Cloud features transfer only the files or playback data you choose to sync. No personal account tokens are included in the installers.
+UmarTV Cinema is intended for playing videos stored on your device. Some optional features may communicate with external services, for example to look up movie information or to use cloud storage. The information shared depends on the features you choose to use.
 
-Read the full [Privacy Policy](privacy.html) for more information.
+Read the repository's [Privacy Policy](privacy.html) for more information. Review it alongside the privacy information for any third-party service you connect.
 
-## Documentation
+## Repository contents
 
-- [Chromebook installation guide](docs/CHROMEBOOK_INSTALLATION.md)
-- [Privacy policy](privacy.html)
-- [GitHub Releases and downloads](https://github.com/umarimjad2012-create/umarimjad2012-create.github.io/releases)
+This repository contains the public-facing project website and supporting resources, including:
 
-## Website
+- `index.html` — project homepage.
+- `privacy.html` — privacy policy.
+- `styles.css` — website styling.
+- `UmarTV.png` — project logo.
+- `docs/` — installation and support documentation.
+- **GitHub Releases** — downloadable application packages and release notes.
 
-This repository also contains the UmarTV Cinema website, hosted with GitHub Pages:
+The complete application source code is not necessarily included in this website repository. Check the project's release assets and linked source locations for the files available for each version.
 
-- `index.html` — homepage
-- `privacy.html` — privacy policy
-- `styles.css` — website styles
-- `UmarTV.png` — app logo
+## Website hosting
 
-To publish with GitHub Pages, open **Settings → Pages**, choose **Deploy from a branch**, select the `main` branch and `/(root)`, then save.
+The website is designed to be hosted using GitHub Pages. To enable it, open **Settings → Pages**, choose **Deploy from a branch**, select the `main` branch and `/(root)`, then save.
 
 ## Disclaimer
 
-UmarTV Cinema is an independent project. Product names and services such as Microsoft, Google Drive, IMDb, TMDb, Qt and Real-ESRGAN belong to their respective owners. Their mention does not imply endorsement.
+UmarTV Cinema is an independent project and is not affiliated with or endorsed by Microsoft, Google, IMDb, TMDb, Qt, Real-ESRGAN or other third-party services and products. Their names are used only to describe optional compatibility or integrations. Features and platform support may change between releases.
 
 ---
 
-**Current packaged version:** 2027.9
+For downloads, updates and version-specific instructions, visit [GitHub Releases](https://github.com/umarimjad2012-create/umarimjad2012-create.github.io/releases).
