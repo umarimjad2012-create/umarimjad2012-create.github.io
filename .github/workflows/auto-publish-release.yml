@@ -2,7 +2,7 @@ name: Automatically Publish UmarTV Cinema 2027.1.1
 
 on:
   schedule:
-    # 03:00 UTC = 03:00 UK time on 1 January (UK is on GMT).
+    # 03:00 UTC is 03:00 UK time on 1 January (UK is on GMT).
     - cron: '0 3 1 1 *'
 
 permissions:
@@ -19,13 +19,28 @@ jobs:
         run: |
           set -euo pipefail
 
+          # This workflow is intended to publish the release only on 1 January 2027.
+          if [ "$(date -u +%F)" != "2027-01-01" ]; then
+            echo "Not the scheduled release date. No action needed."
+            exit 0
+          fi
+
           TAG="v2027.1.1"
-          RELEASE_JSON=$(gh api "repos/$REPOSITORY/releases/tags/$TAG")
+
+          # Draft releases appear in the releases list, even before their Git tag exists.
+          RELEASES=$(gh api "repos/$REPOSITORY/releases?per_page=100")
+          RELEASE_JSON=$(printf '%s' "$RELEASES" | jq -c --arg tag "$TAG" '[.[] | select(.tag_name == $tag)][0] // empty')
+
+          if [ -z "$RELEASE_JSON" ] || [ "$RELEASE_JSON" = "null" ]; then
+            echo "Could not find release $TAG. Create and save it as a draft first."
+            exit 1
+          fi
+
           RELEASE_ID=$(printf '%s' "$RELEASE_JSON" | jq -r '.id')
           IS_DRAFT=$(printf '%s' "$RELEASE_JSON" | jq -r '.draft')
 
           if [ "$IS_DRAFT" != "true" ]; then
-            echo "Release $TAG is not a draft. No action needed."
+            echo "Release $TAG is already published. No action needed."
             exit 0
           fi
 
