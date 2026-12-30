@@ -1,0 +1,33 @@
+name: Automatically Publish UmarTV Cinema 2027.1.1
+
+on:
+  schedule:
+    # 03:00 UTC = 03:00 UK time on 1 January (UK is on GMT).
+    - cron: '0 3 1 1 *'
+
+permissions:
+  contents: write
+
+jobs:
+  publish-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Publish the prepared draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+
+          TAG="v2027.1.1"
+          RELEASE_JSON=$(gh api "repos/$REPOSITORY/releases/tags/$TAG")
+          RELEASE_ID=$(printf '%s' "$RELEASE_JSON" | jq -r '.id')
+          IS_DRAFT=$(printf '%s' "$RELEASE_JSON" | jq -r '.draft')
+
+          if [ "$IS_DRAFT" != "true" ]; then
+            echo "Release $TAG is not a draft. No action needed."
+            exit 0
+          fi
+
+          gh api --method PATCH "repos/$REPOSITORY/releases/$RELEASE_ID" -F draft=false
+          echo "Published release $TAG."
